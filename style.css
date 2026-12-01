@@ -1,0 +1,46 @@
+body {
+    background-color: #160b2b !important;
+    color: white !important;
+    font-family: Arial;
+}
+
+.navbar {
+    background-color: #24123d !important;
+}
+
+.navbar-brand {
+    color: #ff4fa3 !important;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+h1 span,
+h2 {
+    color: #ff4fa3;
+}
+
+h4 {
+    color: pink;
+}
+
+p {
+    color: white;
+}
+
+.card {
+    background-color: #24123d;
+    color: white;
+    border: 1px solid #ff4fa3;
+}
+
+.card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.btn-pink {
+    background-color: #ff4fa3;
+    color: white;
+}

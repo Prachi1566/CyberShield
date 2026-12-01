@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CyberShield Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🛡️ CyberShield</a>
+            <div>
+                <a class="nav-link d-inline" href="index.html">Home</a>
+                <a class="nav-link d-inline" href="learn.html">Learn</a>
+                <a class="nav-link d-inline" href="quiz.html">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+
+        <h1 class="text-center mb-2">Cyber Security Quiz</h1>
+        <p class="text-center">Test Your Cybersecurity Knowledge</p>
+
+        <form id="quizForm">
+
+            <div class="card p-3 mb-3">
+                <h5>1. Which is a strong password?</h5>
+                <label><input type="radio" name="q1" value="0"> 123456</label>
+                <label><input type="radio" name="q1" value="1"> P@ss123#Ab</label>
+                <label><input type="radio" name="q1" value="0"> password</label>
+                <label><input type="radio" name="q1" value="0"> 111111</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>2. What is phishing?</h5>
+                <label><input type="radio" name="q2" value="1"> Fake messages to steal information</label>
+                <label><input type="radio" name="q2" value="0"> Playing games</label>
+                <label><input type="radio" name="q2" value="0"> Watching videos</label>
+                <label><input type="radio" name="q2" value="0"> Sending photos</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>3. Should you click unknown links?</h5>
+                <label><input type="radio" name="q3" value="0"> Yes</label>
+                <label><input type="radio" name="q3" value="1"> No</label>
+                <label><input type="radio" name="q3" value="0"> Always</label>
+                <label><input type="radio" name="q3" value="0"> Sometimes</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>4. What does OTP mean?</h5>
+                <label><input type="radio" name="q4" value="1"> One Time Password</label>
+                <label><input type="radio" name="q4" value="0"> Online Transfer Process</label>
+                <label><input type="radio" name="q4" value="0"> Open Text Password</label>
+                <label><input type="radio" name="q4" value="0"> One Type Program</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>5. Should you share your password?</h5>
+                <label><input type="radio" name="q5" value="0"> Yes</label>
+                <label><input type="radio" name="q5" value="1"> No</label>
+                <label><input type="radio" name="q5" value="0"> With everyone</label>
+                <label><input type="radio" name="q5" value="0"> On social media</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>6. Which website is safer?</h5>
+                <label><input type="radio" name="q6" value="1"> HTTPS website</label>
+                <label><input type="radio" name="q6" value="0"> Unknown website</label>
+                <label><input type="radio" name="q6" value="0"> Fake website</label>
+                <label><input type="radio" name="q6" value="0"> Suspicious website</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>7. What is cybercrime?</h5>
+                <label><input type="radio" name="q7" value="1"> Crime using computers or internet</label>
+                <label><input type="radio" name="q7" value="0"> Playing games</label>
+                <label><input type="radio" name="q7" value="0"> Reading books</label>
+                <label><input type="radio" name="q7" value="0"> Drawing pictures</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>8. What should you do with suspicious emails?</h5>
+                <label><input type="radio" name="q8" value="0"> Open them</label>
+                <label><input type="radio" name="q8" value="1"> Avoid and report them</label>
+                <label><input type="radio" name="q8" value="0"> Share them</label>
+                <label><input type="radio" name="q8" value="0"> Reply to them</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>9. What is antivirus software used for?</h5>
+                <label><input type="radio" name="q9" value="1"> Protecting against malware</label>
+                <label><input type="radio" name="q9" value="0"> Playing music</label>
+                <label><input type="radio" name="q9" value="0"> Editing photos</label>
+                <label><input type="radio" name="q9" value="0"> Watching movies</label>
+            </div>
+
+            <div class="card p-3 mb-3">
+                <h5>10. Should you use public Wi-Fi for banking?</h5>
+                <label><input type="radio" name="q10" value="0"> Yes, always</label>
+                <label><input type="radio" name="q10" value="1"> Avoid it</label>
+                <label><input type="radio" name="q10" value="0"> Share your password</label>
+                <label><input type="radio" name="q10" value="0"> No security needed</label>
+            </div>
+
+            <div class="text-center">
+                <button type="button" class="btn btn-pink" onclick="checkQuiz()">Submit Quiz</button>
+            </div>
+
+        </form>
+
+        <h2 id="result" class="text-center mt-4"></h2>
+
+    </div>
+
+    <script>
+        function checkQuiz() {
+
+            var score = 0;
+
+            for (var i = 1; i <= 10; i++) {
+
+                var answer = document.querySelector(
+                    'input[name="q' + i + '"]:checked'
+                );
+
+                if (answer == null) {
+                    alert("Please answer all questions!");
+                    return;
+                }
+
+                score = score + Number(answer.value);
+            }
+
+            document.getElementById("result").innerHTML =
+                "Your Score: " + score + "/10";
+        }
+    </script>
+
+</body>
+
+</html>
